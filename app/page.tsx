@@ -12,6 +12,7 @@ import {
   Code2,
   Sparkles,
   FileDown,
+  Award,
 } from "lucide-react";
 
 const PHONE = "9131484821";
@@ -55,7 +56,7 @@ export default function Home() {
     {
       degree: "B.Tech in Artificial Intelligence & Machine Learning",
       institute: "Indore Institute of Science and Technology (IIST)",
-      status: "Currently Pursuing",
+      status: "Pursuing",
     },
     {
       degree: "Diploma in Computer Science & Engineering",
@@ -67,8 +68,8 @@ export default function Home() {
   const languagesAndStack = [
     "C",
     "C++",
-    "HTML",
-    "CSS",
+    "HTML5",
+    "CSS3",
     "JavaScript",
     "TypeScript",
     "Next.js",
@@ -81,73 +82,88 @@ export default function Home() {
     {
       number: "01",
       name: "AroundU",
-      tag: "STARTUP · FOUNDER",
-      description: "Building a digital product from concept to real-world execution.",
+      badge: "FOUNDER · PRODUCT",
+      description:
+        "End-to-end digital product concept focused on discovery, usability, and real-world rollout.",
       url: "https://aroundu.app",
     },
     {
       number: "02",
       name: "TerraGuard",
-      tag: "SIH 2026 · TEAM LEADER",
-      description: "AI-based early warning and landslide risk monitoring prototype (PS 26001).",
+      badge: "SIH 2026 · SELECTED · TEAM LEAD",
+      description:
+        "AI-enabled landslide early-warning and risk monitoring web prototype (PS 26001).",
       url: "https://terraguard-three.vercel.app",
     },
     {
       number: "03",
       name: "AICTE OneDesk",
-      tag: "SIH 2026 · TEAM LEADER",
-      description: "Centralized grievance management and institutional monitoring platform.",
+      badge: "SIH 2026 · SELECTED · TEAM LEAD",
+      description:
+        "Role-based grievance management and institutional monitoring portal for students and authorities.",
       url: "https://aicte-onedesk-live.vercel.app",
     },
     {
       number: "04",
       name: "AICTE SecureDeposit",
-      tag: "SIH 2026 · TEAM LEADER",
-      description: "Streamlined security deposit and FDR portal prototype (PS 26265).",
+      badge: "SIH 2026 · SELECTED · TEAM LEAD",
+      description:
+        "Streamlined security deposit and FDR tracking prototype designed for transparency (PS 26265).",
       url: "#",
     },
     {
       number: "05",
       name: "3 Art Architecture",
-      tag: "CLIENT · FREELANCE",
-      description: "Lead-generation website, digital presence, and Google Business Profile management.",
+      badge: "CLIENT · FREELANCE",
+      description:
+        "Lead-generation website, Google Business Profile optimization, and digital brand presence.",
       url: "https://3art-architecture-red.vercel.app/",
     },
   ];
 
   const experiences = [
     {
+      role: "Team Leader (Selected Tracks)",
+      company: "Smart India Hackathon (SIH) 2026",
+      duration: "2026",
+      detail:
+        "Led cross-functional teams from problem framing and architecture to working prototypes, clearing selection milestones.",
+    },
+    {
       role: "Web Developer",
       company: "Benfie Consultancy",
       duration: "1 Year",
-      detail: "Worked on website development, frontend execution, and client deliverables.",
+      detail:
+        "Built responsive frontend interfaces, collaborated on client requirements, and shipped production web pages.",
     },
     {
       role: "Freelance Web Developer & Digital Manager",
-      company: "3 Art Architecture (Indore)",
+      company: "3 Art Architecture, Indore",
       duration: "Ongoing",
-      detail: "Built the website and managed online visibility and visual branding.",
+      detail:
+        "Developed the studio website and managed local search visibility, listings, and visual presentation.",
     },
     {
       role: "Internshala Student Partner (ISP)",
       company: "Scholiverse Educare Pvt. Ltd.",
       duration: "2026",
-      detail: "Campus representative focused on marketing, outreach, and leadership.",
+      detail:
+        "Drove campus outreach, student engagement, and structured communication initiatives.",
     },
   ];
 
   const interests = [
     {
       title: "Dance & Choreography",
-      note: "Stage pacing, transitions, and expressive movement.",
+      note: "Stage formations, cue timing, and expressive movement.",
     },
     {
-      title: "Drawing & Sketching",
-      note: "Visual composition, portraits, and concept ideation.",
+      title: "Drawing & Illustration",
+      note: "Hand-sketched compositions, proportions, and visual storytelling.",
     },
     {
       title: "Video Shooting & Editing",
-      note: "Framing, cuts, and rhythm-driven storytelling.",
+      note: "Shot planning, pacing, and clean post-production cuts.",
     },
   ];
 
@@ -157,14 +173,14 @@ export default function Home() {
 
   return (
     <>
-      {/* PRINTABLE A4 RESUME (Hidden on screen, clean PDF on print/save) */}
+      {/* PRINTABLE A4 RESUME */}
       <section className="hidden bg-white p-10 text-[#171717] print:block">
         <div className="mx-auto max-w-3xl space-y-6">
           <div className="flex items-start justify-between border-b-2 border-[#171717] pb-4">
             <div>
               <h1 className="text-3xl font-black uppercase tracking-tight">Vaishali Pal</h1>
               <p className="mt-1 text-sm font-semibold text-[#E63B2E]">
-                AI &amp; Full-Stack Developer · Founder (AroundU) · SIH Team Leader
+                Software &amp; Web Developer · AI-ML Engineering Undergraduate
               </p>
             </div>
             <div className="text-right text-xs leading-5 text-black/80">
@@ -176,12 +192,12 @@ export default function Home() {
 
           <div>
             <h2 className="text-xs font-black uppercase tracking-widest text-[#E63B2E]">
-              Summary
+              Profile
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-black/80">
-              Web developer and AI-ML engineering student with hands-on experience shipping
-              full-stack prototypes, leading Smart India Hackathon teams, and managing client web
-              and digital presence.
+              Detail-oriented developer and AI-ML engineering student experienced in leading
+              selected Smart India Hackathon (SIH) teams, delivering client websites, and building
+              structured Next.js applications.
             </p>
           </div>
 
@@ -189,7 +205,7 @@ export default function Home() {
             <h2 className="text-xs font-black uppercase tracking-widest text-[#E63B2E]">
               Education
             </h2>
-            <ul className="mt-2 space-y-2 text-sm">
+            <ul className="mt-2 space-y-1.5 text-sm">
               {academics.map((a) => (
                 <li key={a.degree}>
                   <span className="font-bold">{a.degree}</span> — {a.institute} ({a.status})
@@ -207,7 +223,7 @@ export default function Home() {
 
           <div>
             <h2 className="text-xs font-black uppercase tracking-widest text-[#E63B2E]">
-              Experience
+              Experience &amp; Leadership
             </h2>
             <ul className="mt-2 space-y-2 text-sm">
               {experiences.map((e) => (
@@ -221,12 +237,12 @@ export default function Home() {
 
           <div>
             <h2 className="text-xs font-black uppercase tracking-widest text-[#E63B2E]">
-              Key Projects
+              Projects
             </h2>
             <ul className="mt-2 space-y-1.5 text-sm">
               {projects.map((p) => (
                 <li key={p.number}>
-                  <span className="font-bold">{p.name}</span> ({p.tag}) — {p.description}
+                  <span className="font-bold">{p.name}</span> [{p.badge}] — {p.description}
                 </li>
               ))}
             </ul>
@@ -256,8 +272,8 @@ export default function Home() {
             <a href="#academics" className="transition hover:text-[#E63B2E]">Academics</a>
             <a href="#skills" className="transition hover:text-[#E63B2E]">Skills</a>
             <a href="#projects" className="transition hover:text-[#E63B2E]">Projects</a>
+            <a href="#experience" className="transition hover:text-[#E63B2E]">Experience</a>
             <a href="#interests" className="transition hover:text-[#E63B2E]">Interests</a>
-            <a href="#contact" className="transition hover:text-[#E63B2E]">Contact</a>
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -274,12 +290,12 @@ export default function Home() {
               href="#contact"
               className="rounded-full bg-[#E63B2E] px-5 py-2.5 text-xs font-bold uppercase text-white transition hover:bg-[#171717]"
             >
-              LET&apos;S TALK ↗
+              CONTACT ↗
             </a>
           </div>
         </nav>
 
-        {/* SCROLL STORY (ABOUT + ACADEMICS + SKILLS) */}
+        {/* SCROLL STORY */}
         <section ref={journeyRef} className="relative pt-16">
           <div className="pointer-events-none sticky top-16 z-10 flex h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4">
             <motion.div
@@ -311,12 +327,12 @@ export default function Home() {
           </div>
 
           <div className="relative z-20 -mt-[calc(100vh-4rem)]">
-            {/* 1. ABOUT */}
+            {/* 1. CLEAN INTRO */}
             <article id="about" className="flex min-h-screen items-center px-6 py-16">
               <div className="mx-auto w-full max-w-7xl">
                 <div className="min-w-0 max-w-[56%] lg:max-w-[48%]">
                   <p className="mb-4 text-xs font-black uppercase tracking-[0.28em] text-[#E63B2E]">
-                    PORTFOLIO / 2026
+                    PORTFOLIO · 2026
                   </p>
 
                   <h1 className="text-[clamp(2.8rem,6.5vw,6.4rem)] font-black uppercase leading-[0.86] tracking-[-0.04em]">
@@ -325,8 +341,8 @@ export default function Home() {
                   </h1>
 
                   <p className="mt-6 max-w-md text-sm leading-7 text-black/75 sm:text-base">
-                    Hi, I&apos;m Vaishali Pal — a web developer and AI-ML engineering student based
-                    in Indore, focused on building practical digital products and clean interfaces.
+                    Web developer and AI-ML engineering undergraduate in Indore, focused on
+                    reliable software, clean UI systems, and practical execution.
                   </p>
 
                   <div className="mt-8 flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
@@ -348,7 +364,7 @@ export default function Home() {
 
                   <h2 className="text-4xl font-black uppercase leading-[0.9] sm:text-6xl">
                     EDUCATION
-                    <span className="block text-[#E63B2E]">JOURNEY.</span>
+                    <span className="block text-[#E63B2E]">BACKGROUND.</span>
                   </h2>
 
                   <div className="mt-8 space-y-6 border-l-2 border-[#E63B2E] pl-5">
@@ -368,18 +384,18 @@ export default function Home() {
               </div>
             </article>
 
-            {/* 3. SKILLS */}
+            {/* 3. LANGUAGES & TECH */}
             <article id="skills" className="flex min-h-screen items-center px-6 py-16">
               <div className="mx-auto w-full max-w-7xl">
                 <div className="min-w-0 max-w-[58%] lg:max-w-[50%]">
                   <p className="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#E63B2E]">
                     <Code2 size={16} />
-                    02 / LANGUAGES &amp; TECH
+                    02 / LANGUAGES &amp; STACK
                   </p>
 
                   <h2 className="text-4xl font-black uppercase leading-[0.9] sm:text-6xl">
-                    WHAT I
-                    <span className="block text-[#E63B2E]">CODE WITH.</span>
+                    CORE
+                    <span className="block text-[#E63B2E]">CAPABILITIES.</span>
                   </h2>
 
                   <div className="mt-8 flex flex-wrap gap-2.5">
@@ -402,17 +418,24 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. PROJECTS, EXPERIENCE & CREATIVE INTERESTS */}
+        {/* PROJECTS, SIH SELECTION & EXPERIENCE */}
         <section id="projects" className="relative z-30 bg-[#171717] px-6 py-24 text-white">
           <div className="mx-auto max-w-7xl">
-            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
-              03 / PROJECTS
-            </p>
-
-            <h2 className="mb-12 text-4xl font-black uppercase sm:text-6xl">
-              SELECTED
-              <span className="block text-[#E63B2E]">BUILDS.</span>
-            </h2>
+            <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
+                  03 / PROJECTS
+                </p>
+                <h2 className="text-4xl font-black uppercase sm:text-6xl">
+                  SHIPPED
+                  <span className="block text-[#E63B2E]">WORK.</span>
+                </h2>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white/90">
+                <Award size={15} className="text-[#E63B2E]" />
+                SIH 2026 · Team Leader &amp; Selected Tracks
+              </div>
+            </div>
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, i) => (
@@ -425,11 +448,11 @@ export default function Home() {
                     i === 0 ? "bg-[#E63B2E]" : "border border-white/15 hover:border-[#E63B2E]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider">
                     <span>
-                      {project.number} · {project.tag}
+                      {project.number} · {project.badge}
                     </span>
-                    {project.url !== "#" && <ArrowUpRight size={18} />}
+                    {project.url !== "#" && <ArrowUpRight size={18} className="shrink-0" />}
                   </div>
 
                   <div>
@@ -441,43 +464,43 @@ export default function Home() {
             </div>
 
             {/* EXPERIENCE */}
-            <div className="mt-20 border-t border-white/15 pt-16">
+            <div id="experience" className="mt-20 border-t border-white/15 pt-16">
               <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
                 <Briefcase size={16} />
-                04 / EXPERIENCE
+                04 / EXPERIENCE &amp; LEADERSHIP
               </p>
 
               <h2 className="mb-10 text-3xl font-black uppercase sm:text-5xl">
-                WORK &amp;
-                <span className="text-[#E63B2E]"> LEADERSHIP.</span>
+                ROLES &amp;
+                <span className="text-[#E63B2E]"> OUTCOMES.</span>
               </h2>
 
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2">
                 {experiences.map((exp) => (
                   <div key={exp.role} className="border border-white/15 bg-white/5 p-6">
-                    <p className="text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
-                      {exp.duration}
-                    </p>
+                    <div className="flex items-center justify-between gap-4">
+                      <p className="text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
+                        {exp.company}
+                      </p>
+                      <span className="text-xs font-semibold text-white/60">{exp.duration}</span>
+                    </div>
                     <h3 className="mt-2 text-lg font-black uppercase">{exp.role}</h3>
-                    <p className="mt-1 text-xs font-semibold uppercase text-white/70">
-                      {exp.company}
-                    </p>
-                    <p className="mt-3 text-sm text-white/75">{exp.detail}</p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-white/75">{exp.detail}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* CREATIVE INTERESTS (Dance, Drawing, Video) */}
+            {/* INTERESTS */}
             <div id="interests" className="mt-20 border-t border-white/15 pt-16">
               <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
                 <Sparkles size={16} />
-                05 / INTERESTS
+                05 / CREATIVE INTERESTS
               </p>
 
               <h2 className="mb-10 text-3xl font-black uppercase sm:text-5xl">
-                BEYOND
-                <span className="text-[#E63B2E]"> ENGINEERING.</span>
+                OUTSIDE
+                <span className="text-[#E63B2E]"> CODE.</span>
               </h2>
 
               <div className="grid gap-4 md:grid-cols-3">
@@ -492,7 +515,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. CONTACT */}
+        {/* CONTACT */}
         <section id="contact" className="relative z-30 bg-[#F5F1E9] px-6 py-24">
           <div className="mx-auto max-w-7xl">
             <p className="mb-4 text-xs font-black uppercase tracking-widest text-[#E63B2E]">
@@ -500,8 +523,8 @@ export default function Home() {
             </p>
 
             <h2 className="text-5xl font-black uppercase leading-[0.9] tracking-tight sm:text-7xl">
-              LET&apos;S
-              <span className="block text-[#E63B2E]">CONNECT.</span>
+              GET IN
+              <span className="block text-[#E63B2E]">TOUCH.</span>
             </h2>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -528,7 +551,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#E63B2E] px-7 py-4 text-xs font-black uppercase text-white transition hover:bg-[#171717]"
               >
                 <FileDown size={16} />
-                Download Resume PDF
+                Resume PDF
               </button>
             </div>
 
