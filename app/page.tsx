@@ -33,12 +33,10 @@ export default function Home() {
     mass: 0.95,
   });
 
-  // Pose windows
-  const standingOpacity = useTransform(smooth, [0, 0.14, 0.21], [1, 1, 0]);
-  const walkingToSitOpacity = useTransform(smooth, [0.18, 0.23, 0.31, 0.36], [0, 1, 1, 0]);
-  const sittingOpacity = useTransform(smooth, [0.33, 0.39, 0.54, 0.60], [0, 1, 1, 0]);
-  const walkingProjectsOpacity = useTransform(smooth, [0.57, 0.62, 0.73, 0.78], [0, 1, 1, 0]);
-  const dancingOpacity = useTransform(smooth, [0.75, 0.81, 1], [0, 1, 1]);
+  // 3 Pose windows (Standing -> Sitting -> Dancing)
+  const standingOpacity = useTransform(smooth, [0, 0.2, 0.28], [1, 1, 0]);
+  const sittingOpacity = useTransform(smooth, [0.22, 0.3, 0.64, 0.72], [0, 1, 1, 0]);
+  const dancingOpacity = useTransform(smooth, [0.68, 0.76, 1], [0, 1, 1]);
 
   // Character travels Right -> Left (for About & Projects) -> Right (for Dance & Art)
   const travelX = useTransform(
@@ -47,26 +45,22 @@ export default function Home() {
     ["24vw", "24vw", "-28vw", "-28vw", "24vw", "20vw", "24vw"]
   );
 
-  // Held facing direction (turns once per walk leg)
-  const walkToSeatFace = useTransform(smooth, [0, 0.36, 0.37, 1], [-1, -1, 1, 1]);
-  const walkBackFace = useTransform(smooth, [0, 0.74, 0.75, 1], [1, 1, -1, -1]);
-
-  // Stride bob + seat sink + dance groove
+  // Subtle sink on seat + groove on dance
   const bodyY = useTransform(
     smooth,
-    [0, 0.20, 0.25, 0.30, 0.35, 0.42, 0.56, 0.62, 0.67, 0.72, 0.80, 0.90, 1],
-    [0, -7, 3, -7, 2, 18, 18, -6, 3, -6, -10, 4, 0]
+    [0, 0.22, 0.34, 0.62, 0.74, 0.86, 1],
+    [0, 0, 18, 18, -10, 4, 0]
   );
 
   const sitScale = useTransform(
     smooth,
-    [0.32, 0.41, 0.56, 0.61],
+    [0.26, 0.35, 0.62, 0.7],
     [1, 0.96, 0.96, 1]
   );
 
   const danceTilt = useTransform(
     smooth,
-    [0.75, 0.88, 1],
+    [0.72, 0.86, 1],
     [0, -2.5, 0]
   );
 
@@ -182,21 +176,9 @@ export default function Home() {
               className="absolute bottom-0 z-10 h-full w-full object-contain object-bottom"
             />
             <motion.img
-              src="/images/walking.png"
-              alt="Vaishali walking to seat"
-              style={{ opacity: walkingToSitOpacity, scaleX: walkToSeatFace }}
-              className="absolute bottom-0 z-10 h-full w-full object-contain object-bottom"
-            />
-            <motion.img
               src="/images/sitting.png"
-              alt="Vaishali sitting on seat"
+              alt="Vaishali sitting"
               style={{ opacity: sittingOpacity }}
-              className="absolute bottom-0 z-10 h-full w-full object-contain object-bottom"
-            />
-            <motion.img
-              src="/images/walking.png"
-              alt="Vaishali walking back"
-              style={{ opacity: walkingProjectsOpacity, scaleX: walkBackFace }}
               className="absolute bottom-0 z-10 h-full w-full object-contain object-bottom"
             />
             <motion.img
@@ -232,7 +214,7 @@ export default function Home() {
 
                 <div className="mt-8 flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-[#E63B2E]">
                   <ArrowDown size={16} />
-                  SCROLL TO WALK &amp; SIT
+                  SCROLL TO EXPLORE
                 </div>
               </motion.div>
             </div>
